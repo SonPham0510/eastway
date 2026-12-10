@@ -24,7 +24,15 @@ export default function Header({ active }: { active?: string }) {
   const [locationsOpen, setLocationsOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-black/5 bg-surface/95 backdrop-blur supports-[backdrop-filter]:bg-surface/80">
+    <header
+      onKeyDown={(event) => {
+        if (event.key === "Escape") {
+          setOpen(false);
+          setLocationsOpen(false);
+        }
+      }}
+      className="sticky top-0 z-50 border-b border-black/5 bg-surface/95 backdrop-blur supports-[backdrop-filter]:bg-surface/80"
+    >
       <div className="container-page flex h-[72px] items-center justify-between gap-6">
         <Link href="/" aria-label="EASTWAY home" className="shrink-0">
           <Logo />
@@ -38,10 +46,22 @@ export default function Header({ active }: { active?: string }) {
                 className="relative"
                 onMouseEnter={() => setLocationsOpen(true)}
                 onMouseLeave={() => setLocationsOpen(false)}
+                onFocus={() => setLocationsOpen(true)}
+                onBlur={(event) => {
+                  if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+                    setLocationsOpen(false);
+                  }
+                }}
+                onKeyDown={(event) => {
+                  if (event.key === "Escape") {
+                    setLocationsOpen(false);
+                  }
+                }}
               >
                 <Link
                   href={item.href}
                   aria-current={active === item.label ? "page" : undefined}
+                  aria-expanded={locationsOpen}
                   className={`inline-flex items-center gap-1.5 py-2 text-[15px] font-medium leading-none transition-colors hover:text-brand ${
                     active === item.label ? "text-brand" : "text-ink"
                   }`}
@@ -58,8 +78,11 @@ export default function Header({ active }: { active?: string }) {
                   </svg>
                 </Link>
                 <div
+                  aria-hidden={!locationsOpen}
                   className={`absolute left-1/2 top-full z-10 w-56 -translate-x-1/2 pt-3 transition ${
-                    locationsOpen ? "visible opacity-100" : "invisible opacity-0"
+                    locationsOpen
+                      ? "visible opacity-100"
+                      : "pointer-events-none invisible opacity-0"
                   }`}
                 >
                   <div className="rounded-lg border border-line bg-white p-2 shadow-[0_18px_40px_-20px_rgba(0,0,0,0.35)]">
@@ -67,6 +90,8 @@ export default function Header({ active }: { active?: string }) {
                       <Link
                         key={sub.label}
                         href={sub.href}
+                        tabIndex={locationsOpen ? 0 : -1}
+                        onClick={() => setLocationsOpen(false)}
                         className="block rounded-md px-3 py-2 text-[14px] text-muted transition-colors hover:bg-brand-soft hover:text-brand"
                       >
                         {sub.label}
@@ -135,17 +160,20 @@ export default function Header({ active }: { active?: string }) {
 
       <div
         id="mobile-nav"
-        className={`overflow-hidden border-t border-black/5 bg-surface transition-[max-height] duration-300 lg:hidden ${
-          open ? "max-h-[420px]" : "max-h-0"
-        }`}
+        hidden={!open}
+        aria-hidden={!open}
+        className="overflow-hidden border-t border-black/5 bg-surface lg:hidden"
       >
         <nav className="container-page flex flex-col gap-1 py-4" aria-label="Mobile">
           {navLinks.map((item) => (
             <Link
               key={item.label}
               href={item.href}
+              aria-current={active === item.label ? "page" : undefined}
               onClick={() => setOpen(false)}
-              className="rounded-md px-3 py-3 text-[16px] font-medium text-ink hover:bg-white"
+              className={`rounded-md px-3 py-3 text-[16px] font-medium hover:bg-white ${
+                active === item.label ? "text-brand" : "text-ink"
+              }`}
             >
               {item.label}
             </Link>

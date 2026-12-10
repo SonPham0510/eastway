@@ -63,13 +63,24 @@ export default function GlobalReach() {
                   <span className="absolute inline-flex h-5 w-5 animate-ping rounded-full bg-white/30" />
                   <span className="relative inline-flex h-3 w-3 items-center justify-center rounded-full border-2 border-white bg-brand" />
                 </span>
-                <span className="absolute left-1/2 top-6 -translate-x-1/2 whitespace-nowrap text-[11px] font-semibold text-white/80">
+                <span className="absolute left-1/2 top-6 hidden -translate-x-1/2 whitespace-nowrap text-[11px] font-semibold text-white/85 sm:block">
                   {hub.label}
                 </span>
               </span>
             ))}
           </div>
         </div>
+
+        <ul className="mt-4 flex flex-wrap gap-2 sm:hidden" aria-label="Key logistics hubs">
+          {hubs.map((hub) => (
+            <li
+              key={hub.label}
+              className="rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[12px] font-medium text-white/90"
+            >
+              {hub.label}
+            </li>
+          ))}
+        </ul>
 
         <div className="mt-10 grid gap-x-8 gap-y-10 border-t border-white/20 pt-10 sm:grid-cols-2 lg:grid-cols-4">
           {stats.map((stat) => (

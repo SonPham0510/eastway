@@ -8,6 +8,8 @@ next-env.d.ts
 
 # local artifacts
 .playwright-mcp/
+playwright-report/
+test-results/
 .npm-cache/
 *.bak
 *.orig

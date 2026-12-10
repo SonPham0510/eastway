@@ -5,12 +5,24 @@ import { ArrowRightIcon } from "./icons";
 
 export default function SearchBar({
   placeholder = "Find location near",
+  value: controlledValue,
+  onChange,
   onSearch,
 }: {
   placeholder?: string;
+  value?: string;
+  onChange?: (value: string) => void;
   onSearch?: (value: string) => void;
 }) {
-  const [value, setValue] = useState("");
+  const [internalValue, setInternalValue] = useState("");
+  const value = controlledValue ?? internalValue;
+
+  const updateValue = (next: string) => {
+    if (controlledValue === undefined) {
+      setInternalValue(next);
+    }
+    onChange?.(next);
+  };
 
   return (
     <form
@@ -19,7 +31,7 @@ export default function SearchBar({
         event.preventDefault();
         onSearch?.(value.trim());
       }}
-      className="mx-auto flex w-full max-w-[600px] items-center gap-2 rounded-[4px] bg-white p-[5px] shadow-[0_14px_34px_-18px_rgba(0,0,0,0.5)]"
+      className="mx-auto flex w-full max-w-[600px] items-center gap-2 rounded-[4px] bg-white p-[5px] shadow-[0_14px_34px_-18px_rgba(0,0,0,0.5)] focus-within:ring-2 focus-within:ring-white/70"
     >
       <label htmlFor="location-search" className="sr-only">
         {placeholder}
@@ -28,7 +40,7 @@ export default function SearchBar({
         id="location-search"
         type="search"
         value={value}
-        onChange={(event) => setValue(event.target.value)}
+        onChange={(event) => updateValue(event.target.value)}
         placeholder={placeholder}
         className="h-11 min-w-0 flex-1 bg-transparent px-4 text-[15px] text-ink outline-none placeholder:text-[#8a8f98]"
       />
