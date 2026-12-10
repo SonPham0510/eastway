@@ -37,8 +37,17 @@ export default function LocationDirectory({
 
     const onHashChange = () => revealHash(window.location.hash);
     const onDocumentClick = (event: MouseEvent) => {
+      if (
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      ) {
+        return;
+      }
       const anchor = (event.target as HTMLElement | null)?.closest("a[href]");
-      if (!anchor) return;
+      if (!anchor || anchor.getAttribute("target") === "_blank") return;
       const href = anchor.getAttribute("href") ?? "";
       const hashIndex = href.indexOf("#");
       if (hashIndex === -1) return;
