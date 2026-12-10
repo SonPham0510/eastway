@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import SearchBar from "./SearchBar";
 import { PinIcon } from "./icons";
 
@@ -20,6 +20,47 @@ export default function LocationDirectory({
   locations: LocationItem[];
 }) {
   const [query, setQuery] = useState("");
+  const [pendingHash, setPendingHash] = useState<string | null>(null);
+
+  const locationIds = useMemo(
+    () => new Set(locations.map((loc) => loc.id)),
+    [locations]
+  );
+
+  useEffect(() => {
+    const revealHash = (rawHash: string) => {
+      const id = rawHash.replace(/^#/, "");
+      if (!id || !locationIds.has(id)) return;
+      setQuery("");
+      setPendingHash(id);
+    };
+
+    const onHashChange = () => revealHash(window.location.hash);
+    const onDocumentClick = (event: MouseEvent) => {
+      const anchor = (event.target as HTMLElement | null)?.closest("a[href]");
+      if (!anchor) return;
+      const href = anchor.getAttribute("href") ?? "";
+      const hashIndex = href.indexOf("#");
+      if (hashIndex === -1) return;
+      revealHash(href.slice(hashIndex));
+    };
+
+    window.addEventListener("hashchange", onHashChange);
+    document.addEventListener("click", onDocumentClick);
+    return () => {
+      window.removeEventListener("hashchange", onHashChange);
+      document.removeEventListener("click", onDocumentClick);
+    };
+  }, [locationIds]);
+
+  useEffect(() => {
+    if (!pendingHash) return;
+    const target = document.getElementById(pendingHash);
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth" });
+      setPendingHash(null);
+    }
+  }, [pendingHash, query]);
 
   const normalized = query.trim().toLowerCase();
   const filtered = useMemo(() => {

@@ -199,6 +199,18 @@ test.describe("Eastway locations page UI", () => {
     await expect(cards).toHaveCount(1);
     await expect(cards.first()).toContainText("Gateway offices");
 
+    if (isDesktop) {
+      await page
+        .locator('header nav[aria-label="Main"] a', { hasText: "Location" })
+        .first()
+        .hover();
+      await page
+        .locator('header nav[aria-label="Main"] a', { hasText: "Air cargo stations" })
+        .click();
+      await expect(cards).toHaveCount(3);
+      await expect(page.locator("#air")).toBeVisible();
+    }
+
     await searchInput.fill("bonded warehousing");
     await expect(cards).toHaveCount(1);
     await expect(cards.first()).toContainText("Warehouse network");
