@@ -140,7 +140,7 @@ test.describe("Eastway landing page UI", () => {
     await expect(secondPanel).toBeHidden();
   });
 
-  test("Quote form validates, submits, resets, and clears confirmation on edit", async ({
+  test("Quote form validates, submits, keeps entered details, and clears confirmation on edit", async ({
     page,
   }) => {
     await page.goto("/", { waitUntil: "networkidle" });
@@ -156,7 +156,7 @@ test.describe("Eastway landing page UI", () => {
 
     const status = form.locator('[aria-live="polite"]');
     await expect(status).toContainText("specialist will reply");
-    await expect(form.locator('input[name="name"]')).toHaveValue("");
+    await expect(form.locator('input[name="name"]')).toHaveValue("Duy Pham");
 
     await form.locator('input[name="name"]').fill("Second inquiry");
     await expect(status).toHaveText("");

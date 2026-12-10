@@ -52,7 +52,6 @@ export default function QuoteForm() {
           <form
             onSubmit={(event) => {
               event.preventDefault();
-              event.currentTarget.reset();
               setSent(true);
             }}
             onChange={() => {
