@@ -197,6 +197,9 @@ test.describe("Eastway locations page UI", () => {
     await page.locator('form[role="search"] button[type="submit"]').click();
     await expect(cards).toHaveCount(1);
     await expect(cards.first()).toContainText("Gateway offices");
+    await expect(page.locator('main [role="status"]')).toContainText(
+      'Showing 1 of 3 location groups for “Rotterdam”'
+    );
 
     if (isDesktop) {
       await page

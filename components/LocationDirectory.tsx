@@ -122,8 +122,7 @@ export default function LocationDirectory({
               className="mt-8 flex flex-wrap items-center justify-center gap-3 text-[14px] text-muted"
             >
               <span>
-                Showing {filtered.length} of {locations.length} location groups
-                for &ldquo;{query.trim()}&rdquo;
+                {`Showing ${filtered.length} of ${locations.length} location groups for \u201c${query.trim()}\u201d`}
               </span>
               <button
                 type="button"
