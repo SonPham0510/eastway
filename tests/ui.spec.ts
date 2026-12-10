@@ -95,7 +95,6 @@ test.describe("Eastway landing page UI", () => {
       await expect(mobileNav).toBeVisible();
       await expect(menuButton).toHaveAttribute("aria-expanded", "true");
 
-      await mobileNav.locator("a").first().focus();
       await page.keyboard.press("Escape");
       await expect(mobileNav).toBeHidden();
       await expect(menuButton).toHaveAttribute("aria-expanded", "false");

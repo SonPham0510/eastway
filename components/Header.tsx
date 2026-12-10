@@ -24,7 +24,15 @@ export default function Header({ active }: { active?: string }) {
   const [locationsOpen, setLocationsOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-black/5 bg-surface/95 backdrop-blur supports-[backdrop-filter]:bg-surface/80">
+    <header
+      onKeyDown={(event) => {
+        if (event.key === "Escape") {
+          setOpen(false);
+          setLocationsOpen(false);
+        }
+      }}
+      className="sticky top-0 z-50 border-b border-black/5 bg-surface/95 backdrop-blur supports-[backdrop-filter]:bg-surface/80"
+    >
       <div className="container-page flex h-[72px] items-center justify-between gap-6">
         <Link href="/" aria-label="EASTWAY home" className="shrink-0">
           <Logo />
@@ -154,11 +162,6 @@ export default function Header({ active }: { active?: string }) {
         id="mobile-nav"
         hidden={!open}
         aria-hidden={!open}
-        onKeyDown={(event) => {
-          if (event.key === "Escape") {
-            setOpen(false);
-          }
-        }}
         className="overflow-hidden border-t border-black/5 bg-surface lg:hidden"
       >
         <nav className="container-page flex flex-col gap-1 py-4" aria-label="Mobile">
