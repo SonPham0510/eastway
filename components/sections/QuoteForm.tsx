@@ -52,7 +52,11 @@ export default function QuoteForm() {
           <form
             onSubmit={(event) => {
               event.preventDefault();
+              event.currentTarget.reset();
               setSent(true);
+            }}
+            onChange={() => {
+              if (sent) setSent(false);
             }}
             className="grid gap-4"
           >
@@ -62,7 +66,7 @@ export default function QuoteForm() {
                 {modes.map((mode, index) => (
                   <label
                     key={mode}
-                    className="cursor-pointer rounded-full border border-line bg-white px-4 py-2 text-[13px] font-medium text-muted transition-colors has-[:checked]:border-brand has-[:checked]:bg-brand has-[:checked]:text-white"
+                    className="cursor-pointer rounded-full border border-line bg-white px-4 py-2 text-[13px] font-medium text-muted transition-colors has-[:checked]:border-brand has-[:checked]:bg-brand has-[:checked]:text-white has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand has-[:focus-visible]:ring-offset-2"
                   >
                     <input
                       type="radio"
