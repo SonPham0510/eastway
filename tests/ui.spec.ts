@@ -199,6 +199,10 @@ test.describe("Eastway locations page UI", () => {
     await expect(cards).toHaveCount(1);
     await expect(cards.first()).toContainText("Gateway offices");
 
+    await searchInput.fill("bonded warehousing");
+    await expect(cards).toHaveCount(1);
+    await expect(cards.first()).toContainText("Warehouse network");
+
     await searchInput.fill("no-such-port-xyz");
     await expect(cards).toHaveCount(0);
     await expect(page.getByText("No matching locations found")).toBeVisible();

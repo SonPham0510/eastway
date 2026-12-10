@@ -24,12 +24,13 @@ export default function LocationDirectory({
   const normalized = query.trim().toLowerCase();
   const filtered = useMemo(() => {
     if (!normalized) return locations;
-    return locations.filter((loc) =>
-      [loc.title, loc.body, ...loc.points]
+    const terms = normalized.split(/\s+/);
+    return locations.filter((loc) => {
+      const haystack = [loc.title, loc.body, ...loc.points]
         .join(" ")
-        .toLowerCase()
-        .includes(normalized)
-    );
+        .toLowerCase();
+      return terms.every((term) => haystack.includes(term));
+    });
   }, [locations, normalized]);
 
   return (
