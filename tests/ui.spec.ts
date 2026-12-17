@@ -75,17 +75,8 @@ test.describe("Eastway landing page UI", () => {
       const locationLink = page
         .locator('header nav[aria-label="Main"] a', { hasText: "Location" })
         .first();
-      const dropdownItem = page.locator(
-        'header nav[aria-label="Main"] a',
-        { hasText: "Sea freight hubs" }
-      );
-
-      await expect(dropdownItem).not.toBeVisible();
-      await locationLink.focus();
-      await expect(dropdownItem).toBeVisible();
-
-      await page.keyboard.press("Escape");
-      await expect(dropdownItem).not.toBeVisible();
+      await expect(locationLink).toBeVisible();
+      await expect(locationLink).toHaveAttribute("href", "/#office-map");
     } else {
       const mobileNav = page.locator("#mobile-nav");
       const menuButton = page.locator('header button[aria-controls="mobile-nav"]');
@@ -211,88 +202,8 @@ test.describe("Eastway landing page UI", () => {
       () => document.documentElement.scrollWidth - window.innerWidth
     );
     expect(overflow).toBeLessThanOrEqual(0);
+    await expect(page.locator("#services")).not.toContainText("Container Sea Cargo");
     expect(errors.pageErrors).toEqual([]);
     expect(errors.consoleErrors).toEqual([]);
-  });
-});
-
-test.describe("Eastway locations page UI", () => {
-  test("highlights active Location nav link and filters locations via search", async ({
-    page,
-    viewport,
-  }) => {
-    const errors = attachErrorCollectors(page);
-    await page.goto("/location", { waitUntil: "networkidle" });
-    await scrollThroughPage(page);
-
-    const overflow = await page.evaluate(
-      () => document.documentElement.scrollWidth - window.innerWidth
-    );
-    expect(overflow).toBeLessThanOrEqual(0);
-
-    const isDesktop = (viewport?.width ?? 1440) >= 1024;
-    if (isDesktop) {
-      await expect(
-        page.locator('header nav[aria-label="Main"] a[aria-current="page"]')
-      ).toHaveText("Location");
-    } else {
-      await page.locator('header button[aria-controls="mobile-nav"]').click();
-      await expect(
-        page.locator('#mobile-nav a[aria-current="page"]')
-      ).toHaveText("Location");
-      await page.locator('header button[aria-controls="mobile-nav"]').click();
-    }
-
-    const cards = page.locator("main article");
-    await expect(cards).toHaveCount(3);
-
-    const searchInput = page.locator("#location-search");
-    await searchInput.fill("Rotterdam");
-    await page.locator('form[role="search"] button[type="submit"]').click();
-    await expect(cards).toHaveCount(1);
-    await expect(cards.first()).toContainText("Gateway offices");
-    await expect(page.locator('main [role="status"]')).toContainText(
-      'Showing 1 of 3 location groups for “Rotterdam”'
-    );
-
-    if (isDesktop) {
-      await page
-        .locator('header nav[aria-label="Main"] a', { hasText: "Location" })
-        .first()
-        .hover();
-      await page
-        .locator('header nav[aria-label="Main"] a', { hasText: "Air cargo stations" })
-        .click();
-      await expect(cards).toHaveCount(3);
-      await expect(page.locator("#air")).toBeVisible();
-    }
-
-    await searchInput.fill("bonded warehousing");
-    await expect(cards).toHaveCount(1);
-    await expect(cards.first()).toContainText("Warehouse network");
-
-    await searchInput.fill("no-such-port-xyz");
-    await expect(cards).toHaveCount(0);
-    await expect(page.getByText("No matching locations found")).toBeVisible();
-
-    await page.getByRole("button", { name: "Show all locations" }).click();
-    await expect(cards).toHaveCount(3);
-
-    const officeSection = page.locator("#office");
-    await officeSection.scrollIntoViewIfNeeded();
-    await expect(officeSection).toContainText("CÔNG TY TNHH LOGISTICS EASTWAY");
-    await expect(officeSection).toContainText("0319776710");
-    await expect(officeSection).toContainText("Trụ sở chính");
-    await expect(officeSection).toContainText("Văn phòng đại diện");
-    await expect(
-      officeSection.locator('iframe[src*="google.com/maps"]')
-    ).toBeVisible();
-    await expect(
-      officeSection.locator("a", { hasText: "Chỉ đường" })
-    ).toHaveAttribute("target", "_blank");
-
-    expect(errors.pageErrors).toEqual([]);
-    expect(errors.consoleErrors).toEqual([]);
-    expect(errors.failedRequests).toEqual([]);
   });
 });

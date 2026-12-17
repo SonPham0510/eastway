@@ -1,9 +1,16 @@
 import { COMPANY } from "@/app/company";
 import { ArrowRightIcon, PinIcon } from "./icons";
 
-export default function OfficeMap({ className = "" }: { className?: string }) {
+export default function OfficeMap({
+  id,
+  className = "",
+}: {
+  id?: string;
+  className?: string;
+}) {
   return (
     <div
+      id={id}
       lang="vi"
       className={`overflow-hidden rounded-[6px] border border-line bg-white ${className}`}
     >

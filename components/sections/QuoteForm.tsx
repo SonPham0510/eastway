@@ -163,7 +163,7 @@ export default function QuoteForm() {
           </form>
         </div>
 
-        <OfficeMap className="mt-8" />
+        <OfficeMap id="office-map" className="mt-8 scroll-mt-24" />
       </div>
     </section>
   );

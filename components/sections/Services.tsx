@@ -1,7 +1,6 @@
 import Link from "next/link";
 import {
   CarIcon,
-  ContainerIcon,
   HeavyIcon,
   PlaneIcon,
   ShipIcon,
@@ -33,11 +32,6 @@ const services = [
     icon: CarIcon,
     title: "Car Shipping Services",
     body: "RoRo, container and enclosed transport for vehicles — inspected, insured and documented.",
-  },
-  {
-    icon: ContainerIcon,
-    title: "Container Sea Cargo",
-    body: "Container leasing, stuffing and consolidation backed by real-time vessel and demurrage visibility.",
   },
 ];
 

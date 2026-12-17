@@ -20,7 +20,7 @@ const columns = [
       { label: "About Us", href: "/#about" },
       { label: "Our Strength", href: "/#strength" },
       { label: "Insights", href: "/#insights" },
-      { label: "Locations", href: "/location" },
+      { label: "Location", href: "/#office-map" },
       { label: "Careers", href: "/#quote" },
       { label: "Contact", href: "/#quote" },
     ],

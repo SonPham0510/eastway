@@ -6,8 +6,7 @@
 
 ## Core pages
 
-- [Home](https://eastway-logistics.vercel.app/): Company overview, services, global reach, insights, FAQ and quote request form.
-- [Locations](https://eastway-logistics.vercel.app/location): Gateway offices, air cargo stations and the bonded warehouse network.
+- [Home](https://eastway-logistics.vercel.app/): Company overview, services, global reach, insights, FAQ, office map and quote request form.
 
 ## Services
 
@@ -16,7 +15,6 @@
 - Inland cargo: domestic road haulage and cross-border trucking with live tracking.
 - Heavy equipment: oversize and project cargo with route surveys and lifting plans.
 - Car shipping: RoRo, container and enclosed vehicle transport.
-- Container sea cargo: leasing, stuffing, consolidation and demurrage visibility.
 
 ## Company & Contact
 
