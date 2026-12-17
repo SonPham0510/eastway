@@ -60,7 +60,7 @@ export default function LocationPage() {
       <Header active="Location" />
       <main id="main">
         <LocationDirectory locations={locations} />
-        <section id="office" className="scroll-mt-24 border-t border-line bg-white">
+        <section id="office" lang="vi" className="scroll-mt-24 border-t border-line bg-white">
           <div className="container-page py-16 md:py-20">
             <div className="grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start lg:gap-12">
               <div>

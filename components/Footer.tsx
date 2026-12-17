@@ -38,10 +38,10 @@ export default function Footer() {
               <Logo />
               <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-start">
                 <div className="min-w-0 flex-1">
-                  <p className="text-[14px] font-bold leading-snug text-ink">
+                  <p lang="vi" className="text-[14px] font-bold leading-snug text-ink">
                     {COMPANY.legalName}
                   </p>
-                  <p className="mt-1.5 text-[13px] text-muted">
+                  <p lang="vi" className="mt-1.5 text-[13px] text-muted">
                     MST: {COMPANY.taxCode}
                   </p>
                   <p className="mt-3 text-[13px] leading-[1.7] text-muted">
@@ -93,19 +93,21 @@ export default function Footer() {
             ))}
 
             <div>
-              <h2 className="text-[15px] font-bold leading-none text-ink">
-                Văn phòng
-              </h2>
-              <dl className="mt-5 space-y-4 text-[14px] leading-[1.65] text-muted">
-                <div>
-                  <dt className="font-semibold text-ink">Trụ sở chính</dt>
-                  <dd className="mt-1">{COMPANY.registeredAddress}</dd>
-                </div>
-                <div>
-                  <dt className="font-semibold text-ink">Văn phòng đại diện</dt>
-                  <dd className="mt-1">{COMPANY.representativeOffice}</dd>
-                </div>
-              </dl>
+              <div lang="vi">
+                <h2 className="text-[15px] font-bold leading-none text-ink">
+                  Văn phòng
+                </h2>
+                <dl className="mt-5 space-y-4 text-[14px] leading-[1.65] text-muted">
+                  <div>
+                    <dt className="font-semibold text-ink">Trụ sở chính</dt>
+                    <dd className="mt-1">{COMPANY.registeredAddress}</dd>
+                  </div>
+                  <div>
+                    <dt className="font-semibold text-ink">Văn phòng đại diện</dt>
+                    <dd className="mt-1">{COMPANY.representativeOffice}</dd>
+                  </div>
+                </dl>
+              </div>
               <h2 className="mt-7 text-[15px] font-bold leading-none text-ink">
                 Contact
               </h2>
@@ -129,7 +131,7 @@ export default function Footer() {
 
         <div className="flex flex-col items-center justify-between gap-5 border-t border-line py-8 sm:flex-row">
           <p className="text-[13px] text-[#5f6673]">
-            © 2026 All rights reserved — {COMPANY.legalName}
+            © 2026 All rights reserved — <span lang="vi">{COMPANY.legalName}</span>
           </p>
           <div className="flex items-center gap-6 text-[#5f6673]">
             <a href="#" aria-label="Instagram" className="hover:text-ink">

@@ -4,6 +4,7 @@ import { ArrowRightIcon, PinIcon } from "./icons";
 export default function OfficeMap({ className = "" }: { className?: string }) {
   return (
     <div
+      lang="vi"
       className={`overflow-hidden rounded-[6px] border border-line bg-white ${className}`}
     >
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line bg-surface px-5 py-4 md:px-6">

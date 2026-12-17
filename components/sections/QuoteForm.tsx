@@ -48,13 +48,13 @@ export default function QuoteForm() {
                   </a>
                 </dd>
               </div>
-              <div>
+              <div lang="vi">
                 <dt className="font-semibold text-ink">Trụ sở chính</dt>
                 <dd className="mt-1 leading-[1.6] text-muted">
                   {COMPANY.registeredAddress}
                 </dd>
               </div>
-              <div>
+              <div lang="vi">
                 <dt className="font-semibold text-ink">Văn phòng đại diện</dt>
                 <dd className="mt-1 leading-[1.6] text-muted">
                   {COMPANY.representativeOffice}
