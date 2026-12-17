@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { COMPANY } from "@/app/company";
+import OfficeMap from "../OfficeMap";
 
 const modes = ["Ocean", "Air", "Road", "Rail", "Project"];
 
@@ -28,23 +30,35 @@ export default function QuoteForm() {
             <dl className="mt-8 space-y-4 text-[14px]">
               <div>
                 <dt className="font-semibold text-ink">Phone</dt>
-                <dd className="mt-1 text-muted">
-                  <a href="tel:+902120000000" className="hover:text-brand">
-                    +90 212 000 00 00
-                  </a>
+                <dd className="mt-1 space-y-1 text-muted">
+                  {COMPANY.phones.map((phone) => (
+                    <div key={phone.href}>
+                      <a href={phone.href} className="hover:text-brand">
+                        {phone.display}
+                      </a>
+                    </div>
+                  ))}
                 </dd>
               </div>
               <div>
                 <dt className="font-semibold text-ink">Email</dt>
                 <dd className="mt-1 text-muted">
-                  <a href="mailto:hello@eastway.com" className="hover:text-brand">
-                    hello@eastway.com
+                  <a href={`mailto:${COMPANY.email}`} className="hover:text-brand">
+                    {COMPANY.email}
                   </a>
                 </dd>
               </div>
               <div>
-                <dt className="font-semibold text-ink">Operations</dt>
-                <dd className="mt-1 text-muted">24/7 control tower, Istanbul HQ</dd>
+                <dt className="font-semibold text-ink">Trụ sở chính</dt>
+                <dd className="mt-1 leading-[1.6] text-muted">
+                  {COMPANY.registeredAddress}
+                </dd>
+              </div>
+              <div>
+                <dt className="font-semibold text-ink">Văn phòng đại diện</dt>
+                <dd className="mt-1 leading-[1.6] text-muted">
+                  {COMPANY.representativeOffice}
+                </dd>
               </div>
             </dl>
           </div>
@@ -148,6 +162,8 @@ export default function QuoteForm() {
             </div>
           </form>
         </div>
+
+        <OfficeMap className="mt-8" />
       </div>
     </section>
   );

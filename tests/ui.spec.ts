@@ -160,6 +160,57 @@ test.describe("Eastway landing page UI", () => {
     await form.locator('input[name="name"]').fill("Second inquiry");
     await expect(status).toHaveText("");
   });
+
+  test("footer and contact section display verified company info and Google Map embed", async ({
+    page,
+  }) => {
+    const errors = attachErrorCollectors(page);
+    await page.goto("/", { waitUntil: "networkidle" });
+
+    const footer = page.locator("footer");
+    await expect(footer).toContainText("CÔNG TY TNHH LOGISTICS EASTWAY");
+    await expect(footer).toContainText("0319776710");
+    await expect(footer).toContainText("Trụ sở chính");
+    await expect(footer).toContainText(
+      "Tầng 3, Số 383 Võ Văn Tần, Phường Bàn Cờ, Thành phố Hồ Chí Minh, Việt Nam"
+    );
+    await expect(footer).toContainText("Văn phòng đại diện");
+    await expect(footer).toContainText("15 Sông Thao, Phường Tân Sơn Hoà, TP HCM");
+    await expect(footer).toContainText("(+84) 939 571 265");
+    await expect(footer).toContainText("(+84) 559 001 119");
+    await expect(footer).toContainText("sales@eastwaylogs.com");
+    await expect(
+      footer.locator('img[src="/images/eastway-footer-banner.jpg"]')
+    ).toBeVisible();
+
+    const mapIframe = page.locator('#quote iframe[src*="google.com/maps"]');
+    await mapIframe.scrollIntoViewIfNeeded();
+    await expect(mapIframe).toBeVisible();
+    await expect(mapIframe).toHaveAttribute(
+      "src",
+      "https://www.google.com/maps?q=15%20S%C3%B4ng%20Thao%2C%20Ph%C6%B0%E1%BB%9Dng%20T%C3%A2n%20S%C6%A1n%20Ho%C3%A0%2C%20TP%20HCM&output=embed"
+    );
+    await expect(mapIframe).toHaveAttribute("loading", "lazy");
+    await expect(mapIframe).toHaveAttribute(
+      "referrerpolicy",
+      "no-referrer-when-downgrade"
+    );
+
+    const directionsLink = page.locator("#quote a", { hasText: "Chỉ đường" });
+    await expect(directionsLink).toHaveAttribute(
+      "href",
+      "https://www.google.com/maps/dir/?api=1&destination=15%20S%C3%B4ng%20Thao%2C%20Ph%C6%B0%E1%BB%9Dng%20T%C3%A2n%20S%C6%A1n%20Ho%C3%A0%2C%20TP%20HCM"
+    );
+    await expect(directionsLink).toHaveAttribute("target", "_blank");
+    await expect(directionsLink).toHaveAttribute("rel", "noopener noreferrer");
+
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth
+    );
+    expect(overflow).toBeLessThanOrEqual(0);
+    expect(errors.pageErrors).toEqual([]);
+    expect(errors.consoleErrors).toEqual([]);
+  });
 });
 
 test.describe("Eastway locations page UI", () => {
@@ -223,6 +274,19 @@ test.describe("Eastway locations page UI", () => {
 
     await page.getByRole("button", { name: "Show all locations" }).click();
     await expect(cards).toHaveCount(3);
+
+    const officeSection = page.locator("#office");
+    await officeSection.scrollIntoViewIfNeeded();
+    await expect(officeSection).toContainText("CÔNG TY TNHH LOGISTICS EASTWAY");
+    await expect(officeSection).toContainText("0319776710");
+    await expect(officeSection).toContainText("Trụ sở chính");
+    await expect(officeSection).toContainText("Văn phòng đại diện");
+    await expect(
+      officeSection.locator('iframe[src*="google.com/maps"]')
+    ).toBeVisible();
+    await expect(
+      officeSection.locator("a", { hasText: "Chỉ đường" })
+    ).toHaveAttribute("target", "_blank");
 
     expect(errors.pageErrors).toEqual([]);
     expect(errors.consoleErrors).toEqual([]);
