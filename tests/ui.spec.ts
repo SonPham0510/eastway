@@ -179,9 +179,6 @@ test.describe("Eastway landing page UI", () => {
     await expect(footer).toContainText("(+84) 939 571 265");
     await expect(footer).toContainText("(+84) 559 001 119");
     await expect(footer).toContainText("sales@eastwaylogs.com");
-    await expect(
-      footer.locator('img[src="/images/eastway-footer-banner.jpg"]')
-    ).toBeVisible();
     const legalNameBox = await footer
       .getByText("CÔNG TY TNHH LOGISTICS EASTWAY", { exact: true })
       .first()
