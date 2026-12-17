@@ -34,9 +34,9 @@ export default function Footer() {
       <div className="container-page">
         <div className="border-t border-line pt-14 pb-12">
           <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[minmax(0,2.1fr)_minmax(0,0.75fr)_minmax(0,0.75fr)_minmax(0,1.3fr)] lg:gap-10">
-            <div>
+            <div className="sm:col-span-2 lg:col-span-1">
               <Logo />
-              <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-start">
+              <div className="mt-5 flex flex-col gap-5 sm:flex-row sm:items-start">
                 <div className="min-w-0 flex-1">
                   <p lang="vi" className="text-[14px] font-bold leading-snug text-ink">
                     {COMPANY.legalName}
@@ -59,7 +59,7 @@ export default function Footer() {
                   </div>
                 </div>
 
-                <div className="w-full max-w-[210px] shrink-0 overflow-hidden rounded-[4px] border border-line bg-white p-1.5">
+                <div className="w-full max-w-[210px] shrink-0 overflow-hidden rounded-[4px] border border-line bg-white p-1.5 lg:max-w-[185px] xl:max-w-[210px]">
                   <Image
                     src="/images/eastway-footer-banner.jpg"
                     alt="EASTWAY Logistics — International Freight, Customs Clearance, Inland Trucking. Tel: (+84) 939 571 265 | (+84) 559 001 119. Email: sales@eastwaylogs.com"

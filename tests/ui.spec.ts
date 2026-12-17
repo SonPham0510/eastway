@@ -182,6 +182,12 @@ test.describe("Eastway landing page UI", () => {
     await expect(
       footer.locator('img[src="/images/eastway-footer-banner.jpg"]')
     ).toBeVisible();
+    const legalNameBox = await footer
+      .getByText("CÔNG TY TNHH LOGISTICS EASTWAY", { exact: true })
+      .first()
+      .boundingBox();
+    expect(legalNameBox).not.toBeNull();
+    expect(legalNameBox!.width).toBeGreaterThanOrEqual(200);
 
     const mapIframe = page.locator('#quote iframe[src*="google.com/maps"]');
     await mapIframe.scrollIntoViewIfNeeded();
