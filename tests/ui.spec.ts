@@ -75,17 +75,8 @@ test.describe("Eastway landing page UI", () => {
       const locationLink = page
         .locator('header nav[aria-label="Main"] a', { hasText: "Location" })
         .first();
-      const dropdownItem = page.locator(
-        'header nav[aria-label="Main"] a',
-        { hasText: "Sea freight hubs" }
-      );
-
-      await expect(dropdownItem).not.toBeVisible();
-      await locationLink.focus();
-      await expect(dropdownItem).toBeVisible();
-
-      await page.keyboard.press("Escape");
-      await expect(dropdownItem).not.toBeVisible();
+      await expect(locationLink).toBeVisible();
+      await expect(locationLink).toHaveAttribute("href", "/#office-map");
     } else {
       const mobileNav = page.locator("#mobile-nav");
       const menuButton = page.locator('header button[aria-controls="mobile-nav"]');
@@ -160,72 +151,59 @@ test.describe("Eastway landing page UI", () => {
     await form.locator('input[name="name"]').fill("Second inquiry");
     await expect(status).toHaveText("");
   });
-});
 
-test.describe("Eastway locations page UI", () => {
-  test("highlights active Location nav link and filters locations via search", async ({
+  test("footer and contact section display verified company info and Google Map embed", async ({
     page,
-    viewport,
   }) => {
     const errors = attachErrorCollectors(page);
-    await page.goto("/location", { waitUntil: "networkidle" });
-    await scrollThroughPage(page);
+    await page.goto("/", { waitUntil: "networkidle" });
+
+    const footer = page.locator("footer");
+    await expect(footer).toContainText("CÔNG TY TNHH LOGISTICS EASTWAY");
+    await expect(footer).toContainText("0319776710");
+    await expect(footer).toContainText("Trụ sở chính");
+    await expect(footer).toContainText(
+      "Tầng 3, Số 383 Võ Văn Tần, Phường Bàn Cờ, Thành phố Hồ Chí Minh, Việt Nam"
+    );
+    await expect(footer).toContainText("Văn phòng đại diện");
+    await expect(footer).toContainText("15 Sông Thao, Phường Tân Sơn Hoà, TP HCM");
+    await expect(footer).toContainText("(+84) 939 571 265");
+    await expect(footer).toContainText("(+84) 559 001 119");
+    await expect(footer).toContainText("sales@eastwaylogs.com");
+    const legalNameBox = await footer
+      .getByText("CÔNG TY TNHH LOGISTICS EASTWAY", { exact: true })
+      .first()
+      .boundingBox();
+    expect(legalNameBox).not.toBeNull();
+    expect(legalNameBox!.width).toBeGreaterThanOrEqual(200);
+
+    const mapIframe = page.locator('#quote iframe[src*="google.com/maps"]');
+    await mapIframe.scrollIntoViewIfNeeded();
+    await expect(mapIframe).toBeVisible();
+    await expect(mapIframe).toHaveAttribute(
+      "src",
+      "https://www.google.com/maps?q=15%20S%C3%B4ng%20Thao%2C%20Ph%C6%B0%E1%BB%9Dng%20T%C3%A2n%20S%C6%A1n%20Ho%C3%A0%2C%20TP%20HCM&output=embed"
+    );
+    await expect(mapIframe).toHaveAttribute("loading", "lazy");
+    await expect(mapIframe).toHaveAttribute(
+      "referrerpolicy",
+      "no-referrer-when-downgrade"
+    );
+
+    const directionsLink = page.locator("#quote a", { hasText: "Chỉ đường" });
+    await expect(directionsLink).toHaveAttribute(
+      "href",
+      "https://www.google.com/maps/dir/?api=1&destination=15%20S%C3%B4ng%20Thao%2C%20Ph%C6%B0%E1%BB%9Dng%20T%C3%A2n%20S%C6%A1n%20Ho%C3%A0%2C%20TP%20HCM"
+    );
+    await expect(directionsLink).toHaveAttribute("target", "_blank");
+    await expect(directionsLink).toHaveAttribute("rel", "noopener noreferrer");
 
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - window.innerWidth
     );
     expect(overflow).toBeLessThanOrEqual(0);
-
-    const isDesktop = (viewport?.width ?? 1440) >= 1024;
-    if (isDesktop) {
-      await expect(
-        page.locator('header nav[aria-label="Main"] a[aria-current="page"]')
-      ).toHaveText("Location");
-    } else {
-      await page.locator('header button[aria-controls="mobile-nav"]').click();
-      await expect(
-        page.locator('#mobile-nav a[aria-current="page"]')
-      ).toHaveText("Location");
-      await page.locator('header button[aria-controls="mobile-nav"]').click();
-    }
-
-    const cards = page.locator("main article");
-    await expect(cards).toHaveCount(3);
-
-    const searchInput = page.locator("#location-search");
-    await searchInput.fill("Rotterdam");
-    await page.locator('form[role="search"] button[type="submit"]').click();
-    await expect(cards).toHaveCount(1);
-    await expect(cards.first()).toContainText("Gateway offices");
-    await expect(page.locator('main [role="status"]')).toContainText(
-      'Showing 1 of 3 location groups for “Rotterdam”'
-    );
-
-    if (isDesktop) {
-      await page
-        .locator('header nav[aria-label="Main"] a', { hasText: "Location" })
-        .first()
-        .hover();
-      await page
-        .locator('header nav[aria-label="Main"] a', { hasText: "Air cargo stations" })
-        .click();
-      await expect(cards).toHaveCount(3);
-      await expect(page.locator("#air")).toBeVisible();
-    }
-
-    await searchInput.fill("bonded warehousing");
-    await expect(cards).toHaveCount(1);
-    await expect(cards.first()).toContainText("Warehouse network");
-
-    await searchInput.fill("no-such-port-xyz");
-    await expect(cards).toHaveCount(0);
-    await expect(page.getByText("No matching locations found")).toBeVisible();
-
-    await page.getByRole("button", { name: "Show all locations" }).click();
-    await expect(cards).toHaveCount(3);
-
+    await expect(page.locator("#services")).not.toContainText("Container Sea Cargo");
     expect(errors.pageErrors).toEqual([]);
     expect(errors.consoleErrors).toEqual([]);
-    expect(errors.failedRequests).toEqual([]);
   });
 });

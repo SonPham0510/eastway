@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { COMPANY } from "@/app/company";
 import Logo from "./Logo";
 
 const columns = [
@@ -19,7 +20,7 @@ const columns = [
       { label: "About Us", href: "/#about" },
       { label: "Our Strength", href: "/#strength" },
       { label: "Insights", href: "/#insights" },
-      { label: "Locations", href: "/location" },
+      { label: "Location", href: "/#office-map" },
       { label: "Careers", href: "/#quote" },
       { label: "Contact", href: "/#quote" },
     ],
@@ -31,20 +32,26 @@ export default function Footer() {
     <footer className="bg-surface">
       <div className="container-page">
         <div className="border-t border-line pt-14 pb-12">
-          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-12">
+          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,0.85fr)_minmax(0,0.85fr)_minmax(0,1.45fr)] lg:gap-12">
             <div>
               <Logo />
-              <p className="mt-6 max-w-[330px] text-[14px] leading-[1.75] text-muted">
+              <p lang="vi" className="mt-5 text-[14px] font-bold leading-snug text-ink">
+                {COMPANY.legalName}
+              </p>
+              <p lang="vi" className="mt-1.5 text-[13px] text-muted">
+                MST: {COMPANY.taxCode}
+              </p>
+              <p className="mt-4 max-w-[330px] text-[14px] leading-[1.75] text-muted">
                 EASTWAY provides customized logistics services for customers
                 around the world from 50+ leading industries. Beyond borders,
                 beyond expectations.
               </p>
               <div className="mt-6 flex items-center gap-3">
                 <a
-                  href="mailto:hello@eastway.com"
+                  href={`mailto:${COMPANY.email}`}
                   className="inline-flex h-9 items-center rounded-[3px] border border-line bg-white px-4 text-[13px] font-semibold text-ink transition-colors hover:border-brand hover:text-brand"
                 >
-                  hello@eastway.com
+                  {COMPANY.email}
                 </a>
               </div>
             </div>
@@ -70,31 +77,45 @@ export default function Footer() {
             ))}
 
             <div>
-              <h2 className="text-[15px] font-bold leading-none text-ink">Office</h2>
-              <p className="mt-5 text-[14px] leading-[1.7] text-muted">
-                Ataturk Cad. Istanbul St.
-                <br />
-                Turkey
-              </p>
+              <div lang="vi">
+                <h2 className="text-[15px] font-bold leading-none text-ink">
+                  Văn phòng
+                </h2>
+                <dl className="mt-5 space-y-4 text-[14px] leading-[1.65] text-muted">
+                  <div>
+                    <dt className="font-semibold text-ink">Trụ sở chính</dt>
+                    <dd className="mt-1">{COMPANY.registeredAddress}</dd>
+                  </div>
+                  <div>
+                    <dt className="font-semibold text-ink">Văn phòng đại diện</dt>
+                    <dd className="mt-1">{COMPANY.representativeOffice}</dd>
+                  </div>
+                </dl>
+              </div>
               <h2 className="mt-7 text-[15px] font-bold leading-none text-ink">
                 Contact
               </h2>
-              <p className="mt-5 text-[14px] leading-[1.7] text-muted">
-                <a href="tel:+902120000000" className="hover:text-brand">
-                  +90 212 000 00 00
-                </a>
-                <br />
-                <a href="mailto:hello@eastway.com" className="hover:text-brand">
-                  hello@eastway.com
-                </a>
-              </p>
+              <div className="mt-4 space-y-1 text-[14px] leading-[1.7] text-muted">
+                {COMPANY.phones.map((phone) => (
+                  <p key={phone.href}>
+                    <a href={phone.href} className="hover:text-brand">
+                      {phone.display}
+                    </a>
+                  </p>
+                ))}
+                <p>
+                  <a href={`mailto:${COMPANY.email}`} className="hover:text-brand">
+                    {COMPANY.email}
+                  </a>
+                </p>
+              </div>
             </div>
           </div>
         </div>
 
         <div className="flex flex-col items-center justify-between gap-5 border-t border-line py-8 sm:flex-row">
           <p className="text-[13px] text-[#5f6673]">
-            © 2026 All rights reserved — EASTWAY
+            © 2026 All rights reserved — <span lang="vi">{COMPANY.legalName}</span>
           </p>
           <div className="flex items-center gap-6 text-[#5f6673]">
             <a href="#" aria-label="Instagram" className="hover:text-ink">

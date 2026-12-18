@@ -7,28 +7,19 @@ import Logo from "./Logo";
 const navLinks = [
   { label: "About", href: "/#about" },
   { label: "Services", href: "/#services" },
-  { label: "Location", href: "/location", hasMenu: true },
+  { label: "Location", href: "/#office-map" },
   { label: "Our Strength", href: "/#strength" },
   { label: "Customer Care", href: "/#faq" },
 ];
 
-const locationMenu = [
-  { label: "Find a location", href: "/location" },
-  { label: "Sea freight hubs", href: "/location#sea" },
-  { label: "Air cargo stations", href: "/location#air" },
-  { label: "Warehouse network", href: "/location#warehouse" },
-];
-
 export default function Header({ active }: { active?: string }) {
   const [open, setOpen] = useState(false);
-  const [locationsOpen, setLocationsOpen] = useState(false);
 
   return (
     <header
       onKeyDown={(event) => {
         if (event.key === "Escape") {
           setOpen(false);
-          setLocationsOpen(false);
         }
       }}
       className="sticky top-0 z-50 border-b border-black/5 bg-surface/95 backdrop-blur supports-[backdrop-filter]:bg-surface/80"
@@ -39,80 +30,18 @@ export default function Header({ active }: { active?: string }) {
         </Link>
 
         <nav className="hidden items-center gap-9 lg:flex" aria-label="Main">
-          {navLinks.map((item) =>
-            item.hasMenu ? (
-              <div
-                key={item.label}
-                className="relative"
-                onMouseEnter={() => setLocationsOpen(true)}
-                onMouseLeave={() => setLocationsOpen(false)}
-                onFocus={() => setLocationsOpen(true)}
-                onBlur={(event) => {
-                  if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-                    setLocationsOpen(false);
-                  }
-                }}
-                onKeyDown={(event) => {
-                  if (event.key === "Escape") {
-                    setLocationsOpen(false);
-                  }
-                }}
-              >
-                <Link
-                  href={item.href}
-                  aria-current={active === item.label ? "page" : undefined}
-                  aria-expanded={locationsOpen}
-                  className={`inline-flex items-center gap-1.5 py-2 text-[15px] font-medium leading-none transition-colors hover:text-brand ${
-                    active === item.label ? "text-brand" : "text-ink"
-                  }`}
-                >
-                  {item.label}
-                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" className="h-3 w-3">
-                    <path
-                      d="M4 6l4 4 4-4"
-                      stroke="currentColor"
-                      strokeWidth="1.6"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </Link>
-                <div
-                  aria-hidden={!locationsOpen}
-                  className={`absolute left-1/2 top-full z-10 w-56 -translate-x-1/2 pt-3 transition ${
-                    locationsOpen
-                      ? "visible opacity-100"
-                      : "pointer-events-none invisible opacity-0"
-                  }`}
-                >
-                  <div className="rounded-lg border border-line bg-white p-2 shadow-[0_18px_40px_-20px_rgba(0,0,0,0.35)]">
-                    {locationMenu.map((sub) => (
-                      <Link
-                        key={sub.label}
-                        href={sub.href}
-                        tabIndex={locationsOpen ? 0 : -1}
-                        onClick={() => setLocationsOpen(false)}
-                        className="block rounded-md px-3 py-2 text-[14px] text-muted transition-colors hover:bg-brand-soft hover:text-brand"
-                      >
-                        {sub.label}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            ) : (
-              <Link
-                key={item.label}
-                href={item.href}
-                aria-current={active === item.label ? "page" : undefined}
-                className={`text-[15px] font-medium leading-none transition-colors hover:text-brand ${
-                  active === item.label ? "text-brand" : "text-ink"
-                }`}
-              >
-                {item.label}
-              </Link>
-            )
-          )}
+          {navLinks.map((item) => (
+            <Link
+              key={item.label}
+              href={item.href}
+              aria-current={active === item.label ? "page" : undefined}
+              className={`text-[15px] font-medium leading-none transition-colors hover:text-brand ${
+                active === item.label ? "text-brand" : "text-ink"
+              }`}
+            >
+              {item.label}
+            </Link>
+          ))}
         </nav>
 
         <div className="hidden items-center gap-6 lg:flex">
