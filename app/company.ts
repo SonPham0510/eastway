@@ -9,6 +9,7 @@ export const COMPANY = {
   phones: [
     { display: "(+84) 939 571 265", href: "tel:+84939571265" },
     { display: "(+84) 559 001 119", href: "tel:+84559001119" },
+    { display: "(+84) 28 7899 5727", href: "tel:+842878995727" },
   ],
   map: {
     embedUrl:
